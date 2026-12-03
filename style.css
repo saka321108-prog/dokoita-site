@@ -221,5 +221,5 @@ html[data-lang="zh-Hant"] body{font-family:"PingFang TC","Microsoft JhengHei","N
 .appname{vertical-align:middle}
 .shot img{aspect-ratio:auto 9/20}
 .story-photos .shot img{aspect-ratio:auto}
-.getit .gp-link img:not([data-l="ja"]){height:76px;margin:-8px 0}
-.app .stores img:not([data-l="ja"]){height:62px;margin:-6px 0}
+.getit .gp-link img[src*="google-play"]:not([data-l="ja"]){height:76px;margin:-8px 0}
+.app .stores img[src*="google-play"]:not([data-l="ja"]){height:62px;margin:-6px 0}
