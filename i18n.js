@@ -47,6 +47,18 @@
     for (var k = 0; k < els.length; k++) { els[k].setAttribute("aria-label", els[k].getAttribute("data-aria-" + code)); }
     var pl = document.querySelectorAll('a[href^="privacy.html"]');
     for (var m = 0; m < pl.length; m++) { pl[m].setAttribute("href", "privacy.html#" + code); }
+    /* App Store のリンク：言語ごとに開く国のストアを変える（中国・香港・マカオは配信していないので使わない）。
+       日本語=日本 / English=アメリカ / 한국어=韓国 / 繁體中文=台湾 / 简体中文=アメリカのストアを簡体字表示。
+       data-jp-only の付いたアプリ（スタンプ期限メモ）は日本のみ配信なので、常に日本のストア */
+    var STORE = { "ja": "jp/app/id", "en": "us/app/id", "ko": "kr/app/id", "zh-Hans": "us/app/id", "zh-Hant": "tw/app/id" };
+    var QUERY = { "zh-Hans": "?l=zh-Hans-CN" };
+    var al = document.querySelectorAll('a[href*="apps.apple.com"]');
+    for (var n = 0; n < al.length; n++) {
+      var idm = (al[n].getAttribute("href") || "").match(/id(\d{6,})/);
+      if (!idm) continue;
+      var jp = al[n].hasAttribute("data-jp-only");
+      al[n].setAttribute("href", "https://apps.apple.com/" + (jp ? "jp/app/id" : (STORE[code] || "us/app/id")) + idm[1] + (jp ? "" : (QUERY[code] || "")));
+    }
   }
   document.addEventListener("DOMContentLoaded", function () {
     apply(current);
